@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة مشاريعي</title>
+<meta name="claude:search" content="لوحة أزرار تفتح روابط المشاريع، مع إعدادات محمية برمز وكلمة مرور لتخصيص لون وحجم ونص ورابط كل زر. A project link launcher with editable keycap buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dfe7e8;--card:#fff;--ink:#14282e;--line:#a9bcc0;--act:#0f6e78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10232a;--card:#19333c;--ink:#e6f1f2;--line:#3b5a63;--act:#3fb7c1}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10232a;--card:#19333c;--ink:#e6f1f2;--line:#3b5a63;--act:#3fb7c1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:1.5rem}
+button,input,select{font:inherit}
+.b{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.go{background:var(--act);border-color:var(--act);color:var(--bg)}
+#grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.key{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600;border-radius:14px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.35);overflow-wrap:anywhere}
+.key:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.s{flex:1 1 130px;min-height:64px}.m{flex:1 1 220px;min-height:100px;font-size:1.2rem}.l{flex:1 1 100%;min-height:132px;font-size:1.6rem}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(94vw,460px);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+label{display:block;margin:10px 0}input:not([type=color]),select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=color]{display:block;width:100%;height:40px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}.row span{flex:1}
+#err{color:#d2453d;min-height:1.4em}
+</style></head><body>
+<main><header><h1>مشاريعي</h1><input id="q" type="search" placeholder="بحث" autocomplete="off" aria-label="بحث" style="width:150px"></header><div id="grid"></div></main>
+<dialog id="d"></dialog>
+<script>
+const $=s=>document.querySelector(s),d=$('#d');
+let mem={};
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return mem[k]??f}};
+const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// ضع الأزرار هنا: سيب سطر const SAVED زي ما هو، والصق سطور SAVED.push تحته
+const SAVED=[];
+SAVED.push({"t":"تنزيل لعبه ماين كرفت","u":"https://adham240madeh.github.io/-download-minecraft-/","c":"#46b470","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+
+SAVED.push({"t":"موصفات هاتفك","u":"https://adham240madeh.github.io/phone-specs/","c":"#0f6e78","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+
+SAVED.push({"t":"محاكي سيجا ميجا درايف","u":"https://adham240madeh.github.io/saga/","c":"#f91537","s":"m","p":"121.138.130.228.33.205.98.118.183.235.148.187.69.254.190.4.5.75.137.91.161.176.155.77.170.183.36.106.245.175.208.156"});
+
+
+SAVED.push({"t":"محاكي سوبر نينتندو","u":"https://adham240madeh.github.io/SNES/","c":"#5dc408","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+let items=load('btns',null)||SAVED.map(x=>({...x}));
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const textOn=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>140?'#000':'#fff'};
+function draw(){
+ $('#grid').replaceChildren(...items.map(b=>{const a=el('a',{className:'key '+b.s,href:b.u,target:'_blank',rel:'noopener',textContent:b.t});a.style.background=b.c;a.style.color=textOn(b.c);return a}));
+ if(!items.length)$('#grid').append('مفيش أزرار لسه، ضيف واحد من زرار الإعدادات.');
+}
+async function hash(s){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(h)].join('.')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function show(title,...nodes){d.replaceChildren(el('h2',{textContent:title}),...nodes,el('button',{className:'b',textContent:'إغلاق',onclick:()=>d.close()}));if(!d.open)d.showModal()}
+function ask(title,label,type,check){
+ const i=el('input',{type,autocomplete:'off'}),err=el('p',{id:'err'});
+ const go=async()=>{const m=await check(i.value);if(m){err.textContent=m;i.value=''}};
+ i.onkeydown=e=>{if(e.key==='Enter')go()};
+ show(title,el('label',{},label,i),err,el('button',{className:'b go',textContent:'دخول',onclick:go}),' ');
+ i.focus();
+}
+$('#q').addEventListener('input',e=>{
+ if(e.target.value.trim().toLowerCase()!=='adham')return;
+ e.target.value='';
+ ask('الإعدادات','رمز الدخول','password',v=>{if(v!=='0000')return 'الرمز غلط';panel()});
+});
+function exportList(n){
+ const one=typeof n==='number';
+ const ta=el('textarea',{readOnly:true,dir:'ltr',rows:8,value:one?'SAVED.push('+JSON.stringify(items[n])+');':'const SAVED='+JSON.stringify(items)+';'});
+ ta.style.width='100%';
+ const copy=el('button',{className:'b go',textContent:'انسخ',onclick:async()=>{ta.select();try{await navigator.clipboard.writeText(ta.value)}catch(e){document.execCommand('copy')}copy.textContent='اتنسخ'}});
+ show(one?'كود الزرار ده':'تصدير كل الأزرار',el('p',{textContent:one?'الصق السطر ده تحت سطر const SAVED':'امسح سطر const SAVED وأي سطر SAVED.push، والصق ده مكانهم'}),ta,copy,' ',el('button',{className:'b',textContent:'رجوع',onclick:panel}),' ');
+}
+function panel(){
+ const rows=items.map((b,n)=>el('div',{className:'row'},el('span',{textContent:b.t}),el('button',{className:'b',textContent:'تعديل',onclick:()=>unlock(n)})));
+ show('إضافة',el('p',{},el('button',{className:'b go',textContent:'ضيف زرار جديد',onclick:()=>edit(-1)}),' ',el('button',{className:'b',textContent:'تصدير الأزرار',onclick:()=>exportList()})),...rows);
+}
+function unlock(n){
+ const b=items[n];
+ ask(b.t,b.p?'كلمة مرور الزرار ده':'اختار كلمة مرور للزرار ده (4 حروف على الأقل)','password',async v=>{
+  if(!b.p){if(v.length<4)return 'لازم 4 حروف على الأقل';b.p=await hash(v);save('btns',items)}
+  else if(await hash(v)!==b.p)return 'كلمة المرور غلط';
+  edit(n);
+ });
+}
+function commit(){save('btns',items);draw();panel()}
+function edit(n){
+ const b=items[n]||{t:'',u:'https://',c:'#0f6e78',s:'m'};
+ const t=el('input',{value:b.t}),u=el('input',{value:b.u,dir:'ltr'}),c=el('input',{type:'color',value:b.c}),s=el('select',{},...[['s','صغير'],['m','متوسط'],['l','كبير']].map(([value,textContent])=>el('option',{value,textContent})));
+ const p=el('input',{type:'password',autocomplete:'new-password'});
+ s.value=b.s;const err=el('p',{id:'err'});let sure=false;
+ const del=el('button',{className:'b',textContent:'امسح الزرار',onclick:()=>{if(!sure){sure=true;del.textContent='تأكيد المسح';return}items.splice(n,1);commit()}});
+ show(n<0?'زرار جديد':'تعديل الزرار',el('label',{},'النص',t),el('label',{},'اللينك',u),el('label',{},'اللون',c),el('label',{},'الحجم',s),
+  el('label',{},n<0?'كلمة مرور الزرار (4 حروف على الأقل)':'كلمة مرور جديدة (سيبها فاضية لو مش هتغيرها)',p),err,
+  el('button',{className:'b go',textContent:'احفظ',onclick:async()=>{
+   const v={t:t.value.trim(),u:u.value.trim(),c:c.value,s:s.value,p:b.p};
+   if(!v.t||!/^https?:\/\/.+/i.test(v.u)){err.textContent='اكتب النص ولينك يبدأ بـ http أو https';return}
+   if((n<0||p.value)&&p.value.length<4){err.textContent='كلمة المرور لازم 4 حروف على الأقل';return}
+   if(p.value)v.p=await hash(p.value);
+   if(n<0)items.push(v);else items[n]=v;commit()}}),' ',el('button',{className:'b',textContent:'رجوع',onclick:panel}),' ',...(n<0?[]:[del,' ',el('button',{className:'b',textContent:'تصدير الزرار ده',onclick:()=>exportList(n)}),' ']));
+}
+draw();
+</script></body></html>
