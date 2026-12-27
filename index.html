@@ -42,6 +42,8 @@ SAVED.push({"t":"محاكي سيجا ميجا درايف","u":"https://adham240m
 
 
 SAVED.push({"t":"محاكي سوبر نينتندو","u":"https://adham240madeh.github.io/SNES/","c":"#5dc408","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+
+SAVED.push({"t":"محوّل الملفات","u":"https://adham240madeh.github.io/-/","c":"#121dbf","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
 let items=load('btns',null)||SAVED.map(x=>({...x}));
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const textOn=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>140?'#000':'#fff'};
