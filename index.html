@@ -1,326 +1,106 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اتعلّم برمجة</title>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة مشاريعي</title>
+<meta name="claude:search" content="لوحة أزرار تفتح روابط المشاريع، مع إعدادات محمية برمز وكلمة مرور لتخصيص لون وحجم ونص ورابط كل زر. A project link launcher with editable keycap buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#14213d;--line:#c9d5e3;--main:#2457d6;--ok:#12805c;--no:#b3261e;--code:#101b33;--codeink:#e6edff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1729;--card:#18233b;--ink:#e8eefc;--line:#31405f;--main:#7aa2ff;--ok:#5fd3a8;--no:#ff9b93;--code:#080e1d;--codeink:#e6edff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1729;--card:#18233b;--ink:#e8eefc;--line:#31405f;--main:#7aa2ff;--ok:#5fd3a8;--no:#ff9b93;--code:#080e1d;--codeink:#e6edff}
-:root[data-theme="light"]{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Readex Pro",Tahoma,sans-serif}
+:root{color-scheme:light;--bg:#dfe7e8;--card:#fff;--ink:#14282e;--line:#a9bcc0;--act:#0f6e78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10232a;--card:#19333c;--ink:#e6f1f2;--line:#3b5a63;--act:#3fb7c1}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10232a;--card:#19333c;--ink:#e6f1f2;--line:#3b5a63;--act:#3fb7c1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,sans-serif}
 main{max-width:720px;margin:auto;padding:20px}
-h1{margin:8px 0}
-button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px}
-button:hover:not(:disabled){border-color:var(--main)}
-button:disabled{opacity:.45;cursor:default}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.on{border-color:var(--main);font-weight:700}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
-textarea,pre{width:100%;direction:ltr;text-align:left;background:var(--code);color:var(--codeink);font:14px/1.6 Consolas,monospace;border:0;border-radius:8px;padding:12px;overflow:auto}
-textarea{min-height:130px;resize:vertical}
-iframe{width:100%;height:150px;background:#fff;border:1px solid var(--line);border-radius:8px}
-.ans{display:block;width:100%;text-align:right;margin:6px 0}
-.good{border-color:var(--ok);color:var(--ok)}
-input{font:inherit;padding:8px;max-width:100%}
-[hidden]{display:none!important}
-#cert{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:20px;text-align:center}
-.sheet{max-width:640px;margin:auto;background:#fff;color:#14213d;border:10px double #2457d6;padding:30px}
-@media print{main{display:none}#cert{position:static}#cert .row{display:none}}
-.bad{border-color:var(--no);color:var(--no)}
-</style>
-</head>
-<body>
-<main>
-<h1>اتعلّم برمجة</h1>
-<p>اختار لغة، اقرا الدرس، جرّب الكود، وحلّ السؤال عشان تفتح اللي بعده.</p>
-<p id="bar"></p>
-<form id="who" class="box" hidden><p>اكتب اسمك الثلاثي بالإنجليزي:</p><input id="nm" dir="ltr" required title="الاسم الثلاثي بحروف إنجليزي"><p>سنّك:</p><input id="ag" type="number" min="5" max="100" required><p id="nerr" style="color:var(--no)"></p> <button>ابدأ</button></form>
-<button id="setbtn" type="button" hidden>⚙️ الإعدادات</button>
-<form id="set" class="box" hidden novalidate>
-<h3>إعدادات الحساب</h3>
-<button type="button" id="mode"></button>
-<p>اسمك الثلاثي بالإنجليزي:</p><input id="snm" dir="ltr">
-<p>اكتب سنّك للتأكيد:</p><input id="sag" type="number" min="5" max="100">
-<p id="smsg" role="status"></p>
-<div class="row"><button>حفظ الاسم</button><button type="button" id="del" class="bad">امسح حسابي</button></div>
-</form>
-<div id="app">
-<div class="row" id="langs"></div>
-<div class="row" id="list"></div>
-<div id="lesson"></div>
-</div>
-</main>
-<div id="cert" hidden></div>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:1.5rem}
+button,input,select{font:inherit}
+.b{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.go{background:var(--act);border-color:var(--act);color:var(--bg)}
+#grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.key{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600;border-radius:14px;padding:12px;box-shadow:0 6px 0 rgba(0,0,0,.35);overflow-wrap:anywhere}
+.key:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.s{flex:1 1 130px;min-height:64px}.m{flex:1 1 220px;min-height:100px;font-size:1.2rem}.l{flex:1 1 100%;min-height:132px;font-size:1.6rem}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(94vw,460px);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+label{display:block;margin:10px 0}input:not([type=color]),select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=color]{display:block;width:100%;height:40px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}.row span{flex:1}
+#err{color:#d2453d;min-height:1.4em}
+</style></head><body>
+<main><header><h1>مشاريعي</h1><input id="q" type="search" placeholder="بحث" autocomplete="off" aria-label="بحث" style="width:150px"></header><div id="grid"></div></main>
+<dialog id="d"></dialog>
 <script>
-// q: [السؤال, [الاختيارات], رقم الإجابة الصح بداية من 0]
-const C={
-html:{name:"HTML",lessons:[
-{"t": "البداية", "x": "أي صفحة بتبدأ بـ <!DOCTYPE html>، وبعدها html، وجواه head للمعلومات و body للي بيظهر على الشاشة.", "c": "<!DOCTYPE html>\n<html>\n<head>\n  <title>صفحتي<\/title>\n<\/head>\n<body>\n  أهلاً\n<\/body>\n<\/html>", "q": [["الكلام اللي بيظهر على الشاشة بيتكتب فين؟", ["head", "body", "title"], 1]]},
-{t:"أول صفحة",x:"HTML هي هيكل الصفحة، ومكتوبة بوسوم. h1 عنوان كبير، و p فقرة.",c:"<h1>أهلاً</h1>\n<p>دي أول صفحة ليا</p>",q:[["أنهي وسم بيعمل فقرة؟",["<h1>","<p>","<a>"],1],["الوسم بيتقفل إزاي؟",["</p>","<p/>>","[p]"],0]]},
-{t:"الروابط",x:"الوسم a بيعمل رابط، ومكان الرابط بنكتبه في href.",c:'<a href="https://github.com" target="_blank">روح لجيت هاب</a>',q:[["عنوان الرابط بيتكتب في إيه؟",["src","name","href"],2]]},
-{t:"الصور",x:"الوسم img بيعرض صورة. src مكانها، و alt وصفها، ومالوش وسم قفل.",c:'<img src="https://picsum.photos/200/100" alt="صورة عشوائية">',q:[["alt لازمتها إيه؟",["وصف الصورة","حجم الصورة","لون الصورة"],0]]},
-{t:"القوائم",x:"ul قائمة بنقط، وكل عنصر جواها في li.",c:"<ul>\n  <li>قهوة</li>\n  <li>شاي</li>\n</ul>",q:[["عنصر القائمة وسمه إيه؟",["<ul>","<li>","<item>"],1]]}
-]},
-js:{name:"JavaScript",lessons:[
-{"t": "البداية", "x": "JavaScript بتخلي الصفحة تتحرك وترد عليك. الكود بيتنفذ سطر سطر من فوق لتحت، وأي سطر أوله // تعليق مش بيتنفذ.", "c": "// ده تعليق\nconsole.log(\"أول سطر\");\nconsole.log(\"تاني سطر\");", "q": [["السطر اللي أوله // بيحصل له إيه؟", ["بيتطبع", "مش بيتنفذ", "بيعمل خطأ"], 1]]},
-{t:"الطباعة",x:"console.log بتطبع أي حاجة. النص بيتحط بين علامتين تنصيص.",c:'console.log("أهلاً");\nconsole.log(5 + 3);',q:[["console.log(2 + 2) هتطبع إيه؟",["22","2 + 2","4"],2]]},
-{t:"المتغيرات",x:"المتغير علبة بتحفظ فيها قيمة. let قيمته تتغير، و const ثابت.",c:'let age = 20;\nage = age + 1;\nconsole.log(age);',q:[["أنهي كلمة بتعمل قيمة ثابتة؟",["const","let","fix"],0],["let x = 3; x = x * 2; قيمة x كام؟",["3","6","32"],1]]},
-{t:"الشروط",x:"if بتنفذ الكود لو الشرط صح، و else لو غلط.",c:'let score = 70;\nif (score >= 50) {\n  console.log("ناجح");\n} else {\n  console.log("حاول تاني");\n}',q:[["لو score = 40 هيطبع إيه؟",["ناجح","ولا حاجة","حاول تاني"],2]]},
-{t:"التكرار",x:"for بتكرر الكود كذا مرة.",c:'for (let i = 1; i <= 3; i++) {\n  console.log("لفة " + i);\n}',q:[["الكود ده هيلف كام مرة؟",["2","3","4"],1]]}
-]},
-py:{name:"Python",lessons:[
-{"t": "أول سطر", "x": "بايثون سهلة، و print بتطبع على طول.", "c": "print(\"Hello\")\nprint(2 + 3)", "q": [["print(1 + 1) هتطبع إيه؟", ["11", "2", "1 + 1"], 1]]},
-{"t": "المتغيرات", "x": "مش محتاج تكتب نوع المتغير.", "c": "name = \"Ali\"\nage = 20\nprint(name, age)", "q": [["أنهي سطر صح في بايثون؟", ["int x = 1", "x = 1", "let x = 1"], 1]]},
-{"t": "الشروط", "x": "بعد الشرط نقطتين، والسطر اللي جواه بيبدأ بمسافات.", "c": "x = 7\nif x > 5:\n    print(\"big\")\nelse:\n    print(\"small\")", "q": [["بعد شرط if بنحط إيه؟", [":", ";", "{"], 0]]},
-{"t": "التكرار", "x": "for مع range بتكرر الكود.", "c": "for i in range(3):\n    print(i)", "q": [["range(3) آخر رقم فيها؟", ["3", "1", "2"], 2]]}]}
-};
-const MORE={
-"html": [
-  {"t": "الجداول", "x": "table يعني جدول. tr صف، و td خانة جوه الصف.", "c": "<table border=\"1\">\n <tr><td>الاسم<\/td><td>السن<\/td><\/tr>\n <tr><td>علي<\/td><td>20<\/td><\/tr>\n<\/table>", "q": [["وسم الصف إيه؟", ["td", "tr", "table"], 1]]},
-  {"t": "الفورم", "x": "input خانة بتكتب فيها، و button زرار.", "c": "<input placeholder=\"اسمك\">\n<button>ابعت<\/button>", "q": [["الخانة اللي بتكتب فيها وسمها؟", ["input", "button", "p"], 0]]},
-  {"t": "الألوان والشكل", "x": "CSS هي اللي بتلوّن وتشكّل. بنكتبها جوه وسم style.", "c": "<style>\n h1 { color: blue; }\n<\/style>\n<h1>عنوان أزرق<\/h1>", "q": [["color بتغيّر إيه؟", ["الحجم", "المكان", "اللون"], 2]]},
-  {"t": "المشروع", "x": "اعمل صفحة تعريف بنفسك: عنوان h1 وصورة img وقائمة ul ورابط a.", "c": "<h1>أنا<\/h1>\n", "q": [], "proj": 1}
-],
-"js": [
-  {"t": "الدوال", "x": "الدالة أمر إنت بتعمله وتديله اسم، وتستخدمه كذا مرة. return معناها رجّع النتيجة.", "c": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));", "q": [["return بتعمل إيه؟", ["بترجّع نتيجة", "بتمسح", "بتكرر"], 0]]},
-  {"t": "المصفوفات", "x": "المصفوفة قائمة قيم ورا بعض، وأول واحدة رقمها 0.", "c": "let a = [\"قهوة\", \"شاي\"];\na.push(\"عصير\");\nconsole.log(a[0], a.length);", "q": [["رقم أول عنصر؟", ["1", "0", "2"], 1]]},
-  {"t": "الكائنات", "x": "الكائن بيجمع معلومات عن حاجة واحدة، كل معلومة ليها اسم.", "c": "let user = { name: \"Ali\", age: 20 };\nconsole.log(user.name);", "q": [["نجيب السن إزاي؟", ["user[age", "age.user", "user.age"], 2]]},
-  {"t": "المشروع", "x": "اعمل آلة حاسبة: كمّل الدالة calc عشان تعمل + و - و * و /", "c": "function calc(a, op, b) {\n  if (op === \"+\") return a + b;\n  // كمّل هنا\n}\nconsole.log(calc(6, \"*\", 7));", "q": [], "proj": 1}
-],
-"py": [
-  {"t": "الدوال", "x": "def معناها اعمل دالة، يعني أمر ليه اسم تستخدمه وقت ما تحب.", "c": "def add(a, b):\n    return a + b\nprint(add(2, 3))", "q": [["الدالة بتبدأ بإيه؟", ["function", "def", "fun"], 1]]},
-  {"t": "القوائم", "x": "القائمة قيم ورا بعض، وأول رقم 0.", "c": "a = [5, 8]\na.append(9)\nprint(a[0], len(a))", "q": [["len بتجيب إيه؟", ["العدد", "المجموع", "الأكبر"], 0]]},
-  {"t": "القاموس", "x": "القاموس كل قيمة فيه ليها مفتاح، يعني اسم.", "c": "user = {\"name\": \"Ali\"}\nprint(user[\"name\"])", "q": [["القاموس بين إيه؟", ["( )", "[ ]", "{ }"], 2]]},
-  {"t": "المشروع", "x": "لعبة تخمين: الرقم السري 7، لف على تخمينات من 1 لـ 10 بـ for، واطبع بـ if لما تلاقيه.", "c": "secret = 7\n# كمّل هنا\n", "q": [], "proj": 1}
-]
-};
-for(const k in MORE)C[k].lessons.push(...MORE[k]);
-const NEED={html:[/<h1/i,/<img/i,/<ul/i,/<a\s/i],py:[/for /,/if /]};
-const ADD={
-"html": [
-  {"t": "العناوين والتنسيق", "x": "العناوين من h1 (الأكبر) لـ h6 (الأصغر). strong تخلي الكلام تقيل، و em مايل، و br سطر جديد.", "c": "<h1>كبير<\/h1>\n<h3>أصغر<\/h3>\n<p><strong>تقيل<\/strong><br><em>مايل<\/em><\/p>", "q": [["أنهي عنوان أكبر؟", ["h1", "h6", "h3"], 0]]},
-  {"t": "القوائم المرقمة", "x": "ol قائمة بأرقام، و ul قائمة بنقط. الاتنين عناصرهم li.", "c": "<ol>\n  <li>افتح<\/li>\n  <li>اكتب<\/li>\n<\/ol>", "q": [["القائمة المرقمة وسمها؟", ["ul", "ol", "li"], 1]]},
-  {"t": "div و span", "x": "div صندوق بياخد سطر لوحده، و span حتة صغيرة جوه السطر. بنستخدمهم عشان نقسّم ونلوّن.", "c": "<div style=\"background:#ddd\">صندوق<\/div>\n<p>كلمة <span style=\"color:red\">حمرا<\/span><\/p>", "q": [["أنهي بياخد سطر لوحده؟", ["span", "em", "div"], 2]]},
-  {"t": "class و id", "x": "class اسم ينفع لعناصر كتير، وفي CSS قبله نقطة. id اسم لعنصر واحد، وقبله #.", "c": "<style>\n .red { color: red; }\n #top { font-size: 30px; }\n<\/style>\n<p id=\"top\">عنوان<\/p>\n<p class=\"red\">أحمر<\/p>", "q": [["الـ class في CSS قبله إيه؟", [".", "#", "@"], 0]]},
-  {"t": "المسافات", "x": "padding مسافة جوه الإطار، border الإطار نفسه، و margin مسافة براه.", "c": "<div style=\"padding:20px; margin:20px; border:2px solid blue\">صندوق<\/div>", "q": [["المسافة اللي جوه الإطار؟", ["margin", "padding", "border"], 1]]},
-  {"t": "الترتيب بـ flex", "x": "display:flex بتحط العناصر جنب بعض، و gap المسافة بينهم.", "c": "<div style=\"display:flex; gap:10px\">\n <button>واحد<\/button>\n <button>اتنين<\/button>\n<\/div>", "q": [["gap معناها؟", ["لون العناصر", "عدد العناصر", "المسافة بين العناصر"], 2]]},
-  {"t": "أقسام الصفحة", "x": "header رأس الصفحة، nav للروابط، main المحتوى، و footer آخرها. بيخلوا الصفحة مفهومة.", "c": "<header><h1>موقعي<\/h1><\/header>\n<nav><a href=\"#\">الرئيسية<\/a><\/nav>\n<main><p>المحتوى<\/p><\/main>\n<footer>2026<\/footer>", "q": [["آخر الصفحة وسمها؟", ["footer", "header", "nav"], 0]]}
-],
-"js": [
-  {"t": "النصوص", "x": "ممكن تلزق النصوص بـ +، أو تكتب بين ` وتحط المتغير جوه ${ }. و length طول النص.", "c": "let name = \"Ali\";\nconsole.log(`أهلاً ${name}`);\nconsole.log(name.length);", "q": [["\"Ali\".length كام؟", ["3", "2", "4"], 0]]},
-  {"t": "العمليات والمقارنة", "x": "% باقي القسمة. === يعني بيساوي، !== مش بيساوي. && يعني و، || يعني أو.", "c": "console.log(7 % 2);\nconsole.log(5 === \"5\");\nconsole.log(3 > 1 && 2 > 5);", "q": [["7 % 2 كام؟", ["3", "1", "3.5"], 1]]},
-  {"t": "while", "x": "while بتكرر طول ما الشرط صح. لازم حاجة تغيّر الشرط عشان تقف.", "c": "let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}", "q": [["لو الشرط فضل صح على طول؟", ["هيلف مرة", "مش هيشتغل", "التكرار مش هيقف"], 2]]},
-  {"t": "اللف على المصفوفة", "x": "for of بتمسك عناصر القائمة واحد واحد. map بتعمل قائمة جديدة.", "c": "let a = [1, 2, 3];\nfor (const x of a) console.log(x);\nconsole.log(a.map(x => x * 2));", "q": [["map بترجّع إيه؟", ["قائمة جديدة", "رقم واحد", "نص"], 0]]},
-  {"t": "مسك العناصر", "x": "document.querySelector بتمسك عنصر من الصفحة، و textContent الكلام اللي جواه.", "c": "const p = document.querySelector(\"#o\");\np.textContent = \"غيّرت الصفحة!\";", "q": [["بنغيّر الكلام بإيه؟", ["color", "textContent", "length"], 1]]},
-  {"t": "الأحداث", "x": "onclick معناها لما تدوس. بنعمل زرار ونقوله يعمل إيه.", "c": "const b = document.createElement(\"button\");\nb.textContent = \"دوس\";\nb.onclick = () => console.log(\"دست\");\ndocument.body.append(b);", "q": [["onclick بتشتغل إمتى؟", ["لما الصفحة تقفل", "كل ثانية", "لما تدوس"], 2]]},
-  {"t": "مسك الأخطاء", "x": "try بتجرّب الكود، ولو حصل غلط catch بتمسكه والبرنامج يكمّل.", "c": "try {\n  nothing();\n} catch (e) {\n  console.log(\"حصل غلط: \" + e.message);\n}", "q": [["الغلط بيتمسك فين؟", ["catch", "try", "if"], 0]]}
-],
-"py": [
-  {"t": "النصوص", "x": "f قبل النص بتخليك تحط متغير بين { }. و len طول النص، و upper حروف كبيرة.", "c": "name = \"Ali\"\nprint(f\"Hi {name}\")\nprint(len(name), name.upper())", "q": [["len(\"Ali\") كام؟", ["3", "2", "4"], 0]]},
-  {"t": "الأرقام والعمليات", "x": "/ قسمة بكسر، // من غير كسر، % الباقي، ** الأس.", "c": "print(7 / 2)\nprint(7 // 2, 7 % 2)\nprint(2 ** 3)", "q": [["7 // 2 كام؟", ["3.5", "3", "1"], 1]]},
-  {"t": "and و or", "x": "elif شرط تاني. == يعني بيساوي. and لازم الاتنين صح، or واحد كفاية.", "c": "x = 5\nif x > 9 and x < 20:\n    print(\"A\")\nelif x == 5 or x == 6:\n    print(\"B\")", "q": [["المقارنة بإيه؟", ["=", "=>", "=="], 2]]},
-  {"t": "while", "x": "while بتكرر طول ما الشرط صح.", "c": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1", "q": [["n -= 1 معناها؟", ["نقّص واحد", "زوّد واحد", "خلّيها 1"], 0]]},
-  {"t": "اللف على القوائم", "x": "for بتمسك العناصر واحد واحد. sum المجموع، و sorted بترتّب.", "c": "a = [3, 1, 2]\nfor x in a:\n    print(x)\nprint(sum(a), sorted(a))", "q": [["sum([1, 2]) كام؟", ["12", "3", "2"], 1]]},
-  {"t": "المكتبات", "x": "import بتجيب أدوات جاهزة. random للأرقام العشوائية، و math للحساب.", "c": "import math\nimport random\nprint(math.sqrt(16))\nprint(random.randint(1, 6))", "q": [["بنجيب المكتبة بإيه؟", ["include", "get", "import"], 2]]},
-  {"t": "مسك الأخطاء", "x": "try بتجرّب، و except بتمسك الغلط.", "c": "try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"مينفعش نقسم على صفر\")", "q": [["الغلط بيتمسك فين؟", ["except", "catch", "else"], 0]]},
-  {"t": "الكلاس", "x": "class قالب بنعمل منه كائنات، و __init__ بتجهّز البيانات.", "c": "class Dog:\n    def __init__(self, name):\n        self.name = name\nd = Dog(\"Rex\")\nprint(d.name)", "q": [["class هو إيه؟", ["رقم", "قالب للكائنات", "حلقة"], 1]]}
-]
-};
-let done={};
-try{done=JSON.parse(localStorage.getItem("learn"))||{}}catch(e){}
-for(const k in C){
-  const ls=C[k].lessons,old=ls.length,proj=ls.pop();
-  if(done.v!==2){
-    if(done.code&&done.code[k+"-"+(old-1)]){done.code[k+"-proj"]=done.code[k+"-"+(old-1)];delete done.code[k+"-"+(old-1)]}
-    if(done[k])done[k]=Math.min(done[k],old-1);
-  }
-  ls.push(...ADD[k]);
-  ls.push({t:"الامتحان الشامل",x:"أسئلة على كل الدروس. إجابة واحدة لكل سؤال، ولازم تجيب 80% عشان المشروع يفتح.",c:"",q:ls.flatMap(l=>l.q),exam:1},proj);
+const $=s=>document.querySelector(s),d=$('#d');
+let mem={};
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return mem[k]??f}};
+const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// ضع الأزرار هنا: سيب سطر const SAVED زي ما هو، والصق سطور SAVED.push تحته
+const SAVED=[];
+SAVED.push({"t":"تنزيل لعبه ماين كرفت","u":"https://adham240madeh.github.io/-download-minecraft-/","c":"#46b470","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+
+SAVED.push({"t":"موصفات هاتفك","u":"https://adham240madeh.github.io/phone-specs/","c":"#0f6e78","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+
+SAVED.push({"t":"محاكي سيجا ميجا درايف","u":"https://adham240madeh.github.io/saga/","c":"#f91537","s":"m","p":"121.138.130.228.33.205.98.118.183.235.148.187.69.254.190.4.5.75.137.91.161.176.155.77.170.183.36.106.245.175.208.156"});
+
+
+SAVED.push({"t":"محاكي سوبر نينتندو","u":"https://adham240madeh.github.io/SNES/","c":"#5dc408","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+
+SAVED.push({"t":"محوّل الملفات","u":"https://adham240madeh.github.io/-/","c":"#121dbf","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+let items=load('btns',null)||SAVED.map(x=>({...x}));
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const textOn=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>140?'#000':'#fff'};
+
+SAVED.push({"t":"تعلم البرمجه","u":"https://adham240madeh.github.io/code/","c":"#9867a2","s":"m","p":"117.47.254.210.154.239.242.242.135.129.187.47.52.212.55.236.215.52.221.187.90.8.17.32.156.97.15.48.152.254.183.189"});
+function draw(){
+ $('#grid').replaceChildren(...items.map(b=>{const a=el('a',{className:'key '+b.s,href:b.u,target:'_blank',rel:'noopener',textContent:b.t});a.style.background=b.c;a.style.color=textOn(b.c);return a}));
+ if(!items.length)$('#grid').append('مفيش أزرار لسه، ضيف واحد من زرار الإعدادات.');
 }
-if(done.v!==2){done.v=2;try{localStorage.setItem("learn",JSON.stringify(done))}catch(e){}}
-let lang="html",at=0;
-const $=id=>document.getElementById(id);
-function btn(box,text,fn,cls,off){const b=document.createElement("button");b.textContent=text;b.onclick=fn;b.className=cls||"";b.disabled=!!off;box.appendChild(b);return b}
-function menu(){
-  $("langs").innerHTML=$("list").innerHTML="";
-  for(const k in C)btn($("langs"),C[k].name,()=>{lang=k;at=0;show()},k===lang?"on":"");
-  C[lang].lessons.forEach((l,i)=>btn($("list"),(i<(done[lang]||0)?"✓ ":"")+l.t,()=>{at=i;show()},i===at?"on":"",i>(done[lang]||0)));
+async function hash(s){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(h)].join('.')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function show(title,...nodes){d.replaceChildren(el('h2',{textContent:title}),...nodes,el('button',{className:'b',textContent:'إغلاق',onclick:()=>d.close()}));if(!d.open)d.showModal()}
+function ask(title,label,type,check){
+ const i=el('input',{type,autocomplete:'off'}),err=el('p',{id:'err'});
+ const go=async()=>{const m=await check(i.value);if(m){err.textContent=m;i.value=''}};
+ i.onkeydown=e=>{if(e.key==='Enter')go()};
+ show(title,el('label',{},label,i),err,el('button',{className:'b go',textContent:'دخول',onclick:go}),' ');
+ i.focus();
 }
-const view=t=>{$("out").srcdoc='<meta charset="utf-8"><pre dir="auto">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre>'};
-const where=n=>"❌ في غلط في السطر "+n+"\n";
-function checkHtml(code){
-  const open=[],re=/<(\/?)([a-z][a-z0-9]*)[^<>]*?(\/?)>/gi,skip=/^(img|br|hr|input|meta|link)$/i;
-  const clean=code.replace(/<!--[\s\S]*?-->/g,m=>m.replace(/[^\n]/g,""));
-  let m;
-  while((m=re.exec(clean))){
-    const [,close,tag,self]=m,line=clean.slice(0,m.index).split("\n").length,t=tag.toLowerCase();
-    if(skip.test(t)||self)continue;
-    if(!close)open.push([t,line]);
-    else{const last=open.pop();if(!last||last[0]!==t)return where(last?last[1]:line)+"راجع قفل الوسم <"+(last?last[0]:t)+">"}
-  }
-  return open.length?where(open[0][1])+"الوسم <"+open[0][0]+"> مش مقفول":"";
+$('#q').addEventListener('input',e=>{
+ if(e.target.value.trim().toLowerCase()!=='adham')return;
+ e.target.value='';
+ ask('الإعدادات','رمز الدخول','password',v=>{if(v!=='0000')return 'الرمز غلط';panel()});
+});
+function exportList(n){
+ const one=typeof n==='number';
+ const ta=el('textarea',{readOnly:true,dir:'ltr',rows:8,value:one?'SAVED.push('+JSON.stringify(items[n])+');':'const SAVED='+JSON.stringify(items)+';'});
+ ta.style.width='100%';
+ const copy=el('button',{className:'b go',textContent:'انسخ',onclick:async()=>{ta.select();try{await navigator.clipboard.writeText(ta.value)}catch(e){document.execCommand('copy')}copy.textContent='اتنسخ'}});
+ show(one?'كود الزرار ده':'تصدير كل الأزرار',el('p',{textContent:one?'الصق السطر ده تحت سطر const SAVED':'امسح سطر const SAVED وأي سطر SAVED.push، والصق ده مكانهم'}),ta,copy,' ',el('button',{className:'b',textContent:'رجوع',onclick:panel}),' ');
 }
-async function run(code){
-  if(lang==="html"){const err=checkHtml(code);if(err){view(err);return false}}
-  const f=$("out");
-  if(lang==="js"){
-    const head='<pre id="o" dir="auto"></pre><script>const o=document.getElementById("o");console.log=(...a)=>o.textContent+=a.join(" ")+"\\n";let _ok=true;onerror=(m,u,l)=>{_ok=false;console.log("❌ في غلط في السطر "+(l-1)+"\\n"+m);parent.postMessage({ok:false},"*");return true}<\/script><script>\n';
-    const tail='\nif(_ok)parent.postMessage({ok:true},"*");\n<\/script>';
-    const res=new Promise(resolve=>{
-      const timer=setTimeout(()=>{removeEventListener("message",h);resolve(false)},1500);
-      const h=e=>{if(e.source===f.contentWindow){clearTimeout(timer);removeEventListener("message",h);resolve(e.data?.ok===true)}};
-      addEventListener("message",h);
-    });
-    f.srcdoc='<meta charset="utf-8">'+head+code.replace(/<\/script/gi,"<\\/script")+tail;
-    return res;
-  }
-  let doc=code;
-  if(lang==="py")doc='<pre id="o" dir="auto">بيحمّل بايثون...</pre><script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script><script>const o=document.getElementById("o"),w=t=>o.textContent+=t+"\\n";loadPyodide().then(async p=>{o.textContent="";p.setStdout({batched:w});let ok=true;try{await p.runPythonAsync('+JSON.stringify(code).replace(/</g,"\\u003c")+')}catch(e){const n=[...e.message.matchAll(/<exec>\", line (\\d+)/g)].pop();ok=false;w((n?"❌ في غلط في السطر "+n[1]+"\\n":"")+e.message.trim().split("\\n").pop())}parent.postMessage({ok},"*")})<\/script>';
-  const res=lang==="py"?new Promise(resolve=>{const h=e=>{if(e.source===f.contentWindow){removeEventListener("message",h);resolve(e.data.ok)}};addEventListener("message",h)}):true;
-  f.srcdoc='<meta charset="utf-8">'+doc;
-  return res;
+function panel(){
+ const rows=items.map((b,n)=>el('div',{className:'row'},el('span',{textContent:b.t}),el('button',{className:'b',textContent:'تعديل',onclick:()=>unlock(n)})));
+ show('إضافة',el('p',{},el('button',{className:'b go',textContent:'ضيف زرار جديد',onclick:()=>edit(-1)}),' ',el('button',{className:'b',textContent:'تصدير الأزرار',onclick:()=>exportList()})),...rows);
 }
-function testJsProject(code){
-  return new Promise(resolve=>{
-    const frame=document.createElement("iframe");
-    frame.setAttribute("sandbox","allow-scripts");
-    frame.hidden=true;
-    const timer=setTimeout(()=>{cleanup();resolve(["تعذّر فحص الدالة calc، تأكد إن الكود مفيهوش حلقة لا نهائية"])},1500);
-    const h=e=>{
-      if(e.source===frame.contentWindow){
-        cleanup();
-        resolve(Array.isArray(e.data?.miss)?e.data.miss:["حصل خطأ أثناء فحص الدالة calc"]);
-      }
-    };
-    const cleanup=()=>{clearTimeout(timer);removeEventListener("message",h);frame.remove()};
-    addEventListener("message",h);
-    const runner='<script>const miss=[];try{'+code.replace(/<\/script/gi,"<\\/script")+'\n[["+",10],["-",6],["*",16],["/",4]].forEach(([op,want])=>{let v;try{v=typeof calc==="function"?calc(8,op,2):undefined}catch(e){}if(v!==want)miss.push("العملية "+op+" في الدالة calc (المفروض calc(8, "+op+", 2) ترجّع "+want+")")});}catch(e){miss.push("خطأ في تشغيل الكود: "+e.message)}parent.postMessage({miss},"*")<\/script>';
-    frame.srcdoc='<meta charset="utf-8">'+runner;
-    document.body.appendChild(frame);
-  });
+function unlock(n){
+ const b=items[n];
+ ask(b.t,b.p?'كلمة مرور الزرار ده':'اختار كلمة مرور للزرار ده (4 حروف على الأقل)','password',async v=>{
+  if(!b.p){if(v.length<4)return 'لازم 4 حروف على الأقل';b.p=await hash(v);save('btns',items)}
+  else if(await hash(v)!==b.p)return 'كلمة المرور غلط';
+  edit(n);
+ });
 }
-async function check(){
-  const code=$("code").value,msg=$("pm");msg.textContent="بفحص...";
-  const ok=await run(code);
-  const names={html:["عنوان <h1>","صورة <img>","قائمة <ul>","رابط <a href>"],py:["حلقة for","شرط if"]};
-  let miss=[];
-  if(lang==="js"){
-    miss=ok?await testJsProject(code):[];
-  }else{
-    miss=names[lang].filter((n,i)=>!NEED[lang][i].test(code));
-  }
-  const good=ok&&!miss.length;
-  msg.style.whiteSpace="pre-line";
-  msg.textContent=good?"برافو، المشروع تمام ✓ دوس على 🎓 خد الشهادة":miss.length?"ناقص في كودك:\n• "+miss.join("\n• "):"الكود فيه غلط، شوف الرسالة اللي تحت زرار التشغيل.";
-  if(good&&msg.isConnected){point(lang+"-proj");pass()}
+function commit(){save('btns',items);draw();panel()}
+function edit(n){
+ const b=items[n]||{t:'',u:'https://',c:'#0f6e78',s:'m'};
+ const t=el('input',{value:b.t}),u=el('input',{value:b.u,dir:'ltr'}),c=el('input',{type:'color',value:b.c}),s=el('select',{},...[['s','صغير'],['m','متوسط'],['l','كبير']].map(([value,textContent])=>el('option',{value,textContent})));
+ const p=el('input',{type:'password',autocomplete:'new-password'});
+ s.value=b.s;const err=el('p',{id:'err'});let sure=false;
+ const del=el('button',{className:'b',textContent:'امسح الزرار',onclick:()=>{if(!sure){sure=true;del.textContent='تأكيد المسح';return}items.splice(n,1);commit()}});
+ show(n<0?'زرار جديد':'تعديل الزرار',el('label',{},'النص',t),el('label',{},'اللينك',u),el('label',{},'اللون',c),el('label',{},'الحجم',s),
+  el('label',{},n<0?'كلمة مرور الزرار (4 حروف على الأقل)':'كلمة مرور جديدة (سيبها فاضية لو مش هتغيرها)',p),err,
+  el('button',{className:'b go',textContent:'احفظ',onclick:async()=>{
+   const v={t:t.value.trim(),u:u.value.trim(),c:c.value,s:s.value,p:b.p};
+   if(!v.t||!/^https?:\/\/.+/i.test(v.u)){err.textContent='اكتب النص ولينك يبدأ بـ http أو https';return}
+   if((n<0||p.value)&&p.value.length<4){err.textContent='كلمة المرور لازم 4 حروف على الأقل';return}
+   if(p.value)v.p=await hash(p.value);
+   if(n<0)items.push(v);else items[n]=v;commit()}}),' ',el('button',{className:'b',textContent:'رجوع',onclick:panel}),' ',...(n<0?[]:[del,' ',el('button',{className:'b',textContent:'تصدير الزرار ده',onclick:()=>exportList(n)}),' ']));
 }
-const save=()=>{try{localStorage.setItem("learn",JSON.stringify(done))}catch(e){}};
-function point(k){done.p=done.p||{};done.p[k]=1;save();bar()}
-function bar(){$("bar").textContent=(done.name||"")+" | النقاط: "+Object.keys(done.p||{}).length}
-function cert(){
-  const pts=Object.keys(done.p||{}).filter(k=>k.startsWith(lang+"-")).length;
-  const date=new Date().toLocaleDateString("en-GB");
-  $("cert").innerHTML='<div class="sheet" dir="ltr"><h2>Certificate of Completion</h2><p>This certifies that</p><h1 id="c-name"></h1><p>has completed the <span id="c-lang"></span> course</p><p>Points: '+pts+' | '+date+'</p><p><b>Approved by Adham Mohamed Madeh</b></p></div><div class="row"></div>';
-  $("c-name").textContent=done.name;
-  $("c-lang").textContent=C[lang].name;
-  const r=$("cert").querySelector(".row");btn(r,"اطبع أو احفظ PDF",()=>print());btn(r,"اقفل",()=>$("cert").hidden=true);
-  $("cert").hidden=false;
-}
-function show(){
-  done.lang=lang;done.at=at;save();
-  menu();
-  const l=C[lang].lessons[at];
-  $("lesson").innerHTML='<div class="box"><h2></h2><p></p><textarea id="code" spellcheck="false" aria-label="الكود"></textarea><div class="row" id="act"></div><iframe id="out" sandbox="allow-scripts allow-popups" title="النتيجة"></iframe></div><div class="box" id="quiz"><h3>امتحان صغير</h3></div>';
-  $("lesson").querySelector("h2").textContent=l.t;
-  $("lesson").querySelector("p").textContent=l.x;
-  done.code=done.code||{};
-  const key=lang+"-"+(l.proj?"proj":at);
-  $("code").value=done.code[key]??l.c;
-  $("code").oninput=()=>{done.code[key]=$("code").value;save()};
-  btn($("act"),"شغّل الكود",()=>run($("code").value));
-  if(l.proj){
-    $("quiz").innerHTML='<h3>المشروع</h3><p id="pm"></p>';
-    btn($("quiz"),"افحص مشروعي",check);
-  }
-  if((done[lang]||0)>=C[lang].lessons.length)btn($("act"),"🎓 الشهادة",cert);
-  if(l.exam){["code","act","out"].forEach(i=>$(i).hidden=true);$("quiz").querySelector("h3").textContent="الامتحان الشامل"}
-  else run($("code").value);
-  let answered=0;
-  const solved=new Set();
-  l.q.forEach(([q,opts,right],n)=>{
-    const d=document.createElement("div"),p=document.createElement("p"),msg=document.createElement("p");
-    p.textContent=q;d.appendChild(p);
-    opts.forEach((o,i)=>{const b=btn(d,o,()=>{
-      d.querySelectorAll("button").forEach(x=>x.classList.remove("good","bad"));
-      const ok=i===right;
-      b.classList.add(ok?"good":"bad");
-      msg.textContent=ok?"صح ✓":"غلط، راجع الشرح وجرّب تاني.";
-      ok?solved.add(n):solved.delete(n);
-      if(l.exam){
-        d.querySelectorAll("button").forEach(x=>x.disabled=true);
-        msg.textContent=ok?"صح ✓":"غلط. الصح: "+opts[right];
-        if(ok)point(lang+"-"+at+"-"+n);
-        if(++answered===l.q.length){
-          const win=solved.size>=Math.ceil(l.q.length*.8),r=document.createElement("p");
-          r.textContent="نتيجتك "+solved.size+" من "+l.q.length+(win?"، نجحت ✓":"، محتاج تراجع وتعيد.");
-          $("quiz").appendChild(r);
-          if(win)pass();else btn($("quiz"),"عيد الامتحان",show);
-        }
-        return;
-      }
-      if(ok)point(lang+"-"+at+"-"+n);
-      if(solved.size===l.q.length)pass();
-    },"ans");b.dir="auto"});
-    d.appendChild(msg);$("quiz").appendChild(d);
-  });
-}
-function pass(){
-  done[lang]=Math.max(done[lang]||0,at+1);
-  save();
-  menu();
-  if($("next"))return;
-  const last=at===C[lang].lessons.length-1;
-  const b=btn($("quiz"),last?"🎓 خد الشهادة":"الدرس اللي بعده",last?cert:()=>{at++;show();scrollTo(0,0)},"on");
-  b.id="next";
-}
-function start(){$("set").hidden=true;$("setbtn").hidden=!done.name;$("who").hidden=!!done.name;$("app").hidden=!done.name;bar();if(done.name){if(C[done.lang]){lang=done.lang;at=done.at||0}show()}}
-$("who").onsubmit=e=>{e.preventDefault();const n=$("nm").value.trim().replace(/\s+/g," ");
-  if(!/^[A-Za-z]+( [A-Za-z]+){2,}$/.test(n)){$("nerr").textContent="اكتب الاسم الثلاثي كامل بحروف إنجليزي";return}
-  const a=Number($("ag").value);
-  if(!goodAge(a)){$("nerr").textContent="اكتب سن صحيح من 5 لـ 100";return}
-  done.name=n;done.age=a;save();start()};
-const goodName=n=>/^[A-Za-z]+( [A-Za-z]+){2,}$/.test(n);
-const goodAge=a=>Number.isInteger(a)&&a>=5&&a<=100;
-let sure=false;
-const isDark=()=>done.theme?done.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
-function paint(){if(done.theme)document.documentElement.dataset.theme=done.theme;$("mode").textContent=isDark()?"☀️ المود الفاتح":"🌙 المود الغامق"}
-$("mode").onclick=()=>{done.theme=isDark()?"light":"dark";save();paint()};
-paint();
-const say=(t,ok)=>{$("smsg").textContent=t;$("smsg").style.color=ok?"var(--ok)":"var(--no)"};
-const unsure=()=>{sure=false;$("del").textContent="امسح حسابي"};
-// الحسابات القديمة مفيهاش سن، فأول سن يتكتب بيتحفظ
-function confirmAge(){
-  const a=Number($("sag").value);
-  if(!goodAge(a)){say("اكتب سنّك الأول");return false}
-  if(done.age&&a!==done.age){say("السن مش مطابق للي سجّلت بيه");return false}
-  done.age=a;save();return true;
-}
-$("setbtn").onclick=()=>{$("set").hidden=!$("set").hidden;$("snm").value=done.name;$("sag").value="";say("");unsure()};
-$("set").onsubmit=e=>{e.preventDefault();unsure();
-  const n=$("snm").value.trim().replace(/\s+/g," ");
-  if(!goodName(n)){say("اكتب الاسم الثلاثي كامل بحروف إنجليزي");return}
-  if(!confirmAge())return;
-  done.name=n;save();bar();say("الاسم اتغيّر ✓",true)};
-$("del").onclick=()=>{
-  if(!confirmAge()){unsure();return}
-  if(!sure){sure=true;$("del").textContent="متأكد؟ اضغط تاني للمسح";say("هتمسح اسمك ونقاطك وتقدمك وكودك، ومفيش رجوع.");return}
-  try{localStorage.removeItem("learn")}catch(e){}
-  location.reload()};
-start();
-</script>
-</body>
-</html>
+draw();
+</script></body></html>
